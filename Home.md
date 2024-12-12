@@ -2,30 +2,5 @@ Welcome to the gitportal.nvim wiki!
 
 If you feel anything is missing, confusing, or incorrect, please open an issue! All of those are considered bugs :-)
 
-## ꩜ GitPortal wiki
-
-## ꩜ Options
-Below is a more thorough explanation of the default options than what is provided on the [readme](https://github.com/trevorhauter/gitportal.nvim/tree/fix/read-me?tab=readme-ov-file#-options).
-
-Available options 
-```lua
-{
-    always_include_current_line = false, -- bool
-
-    switch_branch_or_commit_upon_ingestion = "always", -- "always" | "ask_first" | "never"
-
-    browser_command = nil, -- Command to open URLs (auto-detected if nil)
-}
-```
-### always_include_current_line
-* By default, when opening the current file in your browser (using either `:GitPortal browse` or `gitportal.open_file_in_browser()`), GitPortal will only include the highlighted line or line range in the URL if you are in visual mode. However, if `always_include_current_line` is `true`, GitPortal will always include the current line the cursor is on when generating links, regardless of the current mode.
-
-### switch_branch_or_commit_upon_ingestion
-* When you open shareable permalinks directly in Neovim, by default, GitPortal will always switch to the branch/commit specified in the URL. You can set this to `ask_first`, in which case it will prompt you and you can choose to switch or remain on your current branch/commit, or, if it is set to never, it will never switch to the branch/commit specified in the URL.
-
-**Note**: Opening links from other branches or commits while remaining on your current reference may cause the line ranges to fall out of sync.
-
-### browser_command
-* By default, GitPortal will detect the appropriate command to open a URL in the users default browser. However, if the user wishes to, they can override this and provide their own browser command. This command should be a string.
-
-**Note**: If GitPortal isn't automatically detecting the appropriate command and opening the URL in your default browser, please open an issue!
+## ꩜ GitPortal wiki table of contents
+- [[Options]]
