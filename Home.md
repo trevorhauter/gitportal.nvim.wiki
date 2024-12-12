@@ -1,5 +1,9 @@
 Welcome to the gitportal.nvim wiki!
 
+If you feel anything is missing, confusing, or incorrect, please open an issue! All of those are considered bugs :-)
+
+## ꩜ GitPortal wiki
+
 ## ꩜ Options
 Below is a more thorough explanation of the default options than what is provided on the [readme](https://github.com/trevorhauter/gitportal.nvim/tree/fix/read-me?tab=readme-ov-file#-options).
 
