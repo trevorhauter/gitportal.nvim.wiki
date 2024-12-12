@@ -1,18 +1,21 @@
 Welcome to the gitportal.nvim wiki!
 
 ## ꩜ Options
-Below is a more thorough explanation of the default options and their possible values than is provided on the [readme](https://github.com/trevorhauter/gitportal.nvim). 
+Below is a more thorough explanation of the default options than what is provided on the [readme](https://github.com/trevorhauter/gitportal.nvim/tree/fix/read-me?tab=readme-ov-file#-options).
 
-### always_include_current_line
-By default, when opening a file in your current browser using either `GitPortal browse` or `gitportal.open_file_in_browser()`, GitPortal will only include the current line in the URL if 
-
+Available options 
+```lua
 {
-    -- Permalink generation | Include current line in URL regardless of current mode
     always_include_current_line = false, -- bool
 
-    -- Branch/commit handling when opening links in neovim
     switch_branch_or_commit_upon_ingestion = "always", -- "always" | "ask_first" | "never"
 
-    -- Browser command
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 }
+```
+### always_include_current_line
+By default, when opening the current file in your browser (using either `:GitPortal browse` or `gitportal.open_file_in_browser()`), GitPortal will only include the highlighted line or line range in the URL if you are in visual mode. However, if `always_include_current_line` is `true`, GitPortal will always include the current line the cursor is on when generating links, regardless of the current mode.
+
+### switch_branch_or_commit_upon_ingestion
+
+### browser_command
