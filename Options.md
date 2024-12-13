@@ -9,6 +9,8 @@ Available options
     switch_branch_or_commit_upon_ingestion = "always", -- "always" | "ask_first" | "never"
 
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
+
+    git_platform = nil, -- Git platform "github"| "gitlab" (auto-detected if nil)
 }
 ```
 ### always_include_current_line
@@ -23,3 +25,9 @@ Available options
 * By default, GitPortal will detect the appropriate command to open a URL in the users default browser. However, if the user wishes to, they can override this and provide their own browser command. This command should be a string.
 
 **Note**: If GitPortal isn't automatically detecting the appropriate command and opening the URL in your default browser, please open an issue!
+
+
+### git_platform
+* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. 
+
+It is important that GitPortal knows what platform it is dealing with because URLs are generated and parsed differently depending on the host.
