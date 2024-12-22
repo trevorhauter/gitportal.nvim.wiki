@@ -10,7 +10,7 @@ Available options
 
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 
-    git_platform = nil, -- Git platform "github"| "gitlab" (auto-detected if nil)
+    git_provider_map = nil, -- Map of urls to their git providers
 }
 ```
 ### always_include_current_line
@@ -27,7 +27,14 @@ Available options
 **Note**: If GitPortal isn't automatically detecting the appropriate command and opening the URL in your default browser, please open an issue!
 
 
-### git_platform
-* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. 
+### git_provider_map
+* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. The user can provide a table connecting each `origin_url` to the relevant git provider.
+
+```lua
+-- example
+    git_provider_map = {["git@dev.COMPANY_NAME.com:random_word/random_word_2/REPO.git"] = "gitlab"}            
+```
+
+Those options can be provided via a table
 
 It is important that GitPortal knows what platform it is dealing with because URLs are generated and parsed differently depending on the host.
