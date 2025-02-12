@@ -26,8 +26,10 @@ Example configuration
     git_provider_map = {
         -- Key is the remote URL for a given repo
         ["https://github.com/trevorhauter/gitportal.nvim.git"] = {
-            provider = "onedev" -- REQUIRED: The provider (lowercase) this repo uses
-            base_url = "https://company.onedev.org/gitportal.nvim" -- OPTIONAL: The base url for your git provider uses
+            -- REQUIRED: The provider the repo uses (lowercase)
+            provider = "onedev" 
+            -- OPTIONAL: The base of the url used to visit your repo in your browser
+            base_url = "https://company.onedev.org/gitportal.nvim"
         }
     }
 }
@@ -47,11 +49,16 @@ Example configuration
 
 
 ### git_provider_map
-* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. The user can provide a table connecting each `origin_url` to the relevant git provider.
+* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. The user can provide a table connecting each remote url to the relevant git provider, with the ability to optionally specify the base url in 
 
 ```lua
 -- example
-    git_provider_map = {["git@dev.COMPANY_NAME.com:random_word/random_word_2/REPO.git"] = "gitlab"}            
+    git_provider_map = {
+        ["git@dev.COMPANY_NAME.com:random_word/random_word_2/REPO.git"] = {
+            provider = "gitlab", -- provider name, all lowercase
+            base_url = "https://company.com", -- base url, used in git browse
+        }
+    }            
 ```
 
 Those options can be provided via a table
