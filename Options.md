@@ -1,7 +1,7 @@
 ## ꩜ Options
 Below is a more thorough explanation of the default options than what is provided on the [readme](https://github.com/trevorhauter/gitportal.nvim/tree/fix/read-me?tab=readme-ov-file#-options).
 
-Available options 
+Available options and their defaults
 ```lua
 {
     always_include_current_line = false, -- bool
@@ -11,6 +11,25 @@ Available options
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 
     git_provider_map = nil, -- Map of urls to their git providers
+}
+```
+
+Example configuration
+```lua
+{
+    always_include_current_line = false,
+
+    switch_branch_or_commit_upon_ingestion = "always",
+
+    browser_command = "firefox", 
+
+    git_provider_map = {
+        -- Key is the remote URL for a given repo
+        ["https://github.com/trevorhauter/gitportal.nvim.git"] = {
+            provider = "onedev" -- REQUIRED: The provider (lowercase) this repo uses
+            base_url = "https://company.onedev.org/gitportal.nvim" -- OPTIONAL: The base url for your git provider uses
+        }
+    }
 }
 ```
 ### always_include_current_line
