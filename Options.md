@@ -49,7 +49,7 @@ Example configuration
 
 
 ### git_provider_map
-* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. The user can provide a table connecting each remote url to the relevant git provider, with the ability to optionally specify the base url in 
+* By default, GitPortal will try to detect the current git platform in use. In cases where it is not identifiable, like in self hosted instances, the user can specify the git platform in their options. The user can provide a table connecting each remote url to the relevant git provider, with the ability to optionally specify the base url, for circumstances where GitPortal fails to determine it automatically.
 
 ```lua
 -- example
@@ -60,7 +60,5 @@ Example configuration
         }
     }            
 ```
-
-Those options can be provided via a table
 
 It is important that GitPortal knows what platform it is dealing with because URLs are generated and parsed differently depending on the host.
