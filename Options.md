@@ -10,7 +10,7 @@ Available options and their defaults
 
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 
-    default_remote = "origin" -- str
+    default_remote = "origin", -- str
 
     git_provider_map = nil, -- Map of urls to their git providers
 
@@ -25,9 +25,9 @@ Example configuration
 
     always_use_commit_hash_in_url = true,
 
-    switch_branch_or_commit_upon_ingestion = "always",
-
     browser_command = "firefox", 
+
+    default_remote = "not_origin",
 
     git_provider_map = {
         -- Key is the remote URL for a given repo
@@ -38,6 +38,8 @@ Example configuration
             base_url = "https://company.onedev.org/gitportal.nvim"
         }
     }
+
+    switch_branch_or_commit_upon_ingestion = "always",
 }
 ```
 ### always_include_current_line
