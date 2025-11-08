@@ -10,7 +10,7 @@ Available options and their defaults
 
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 
-    default_remote = "origin"
+    default_remote = "origin" -- str
 
     git_provider_map = nil, -- Map of urls to their git providers
 
