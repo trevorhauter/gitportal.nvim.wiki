@@ -8,11 +8,13 @@ Available options and their defaults
 
     always_use_commit_hash_in_url = false, -- bool
 
-    switch_branch_or_commit_upon_ingestion = "always", -- "always" | "ask_first" | "never"
-
     browser_command = nil, -- Command to open URLs (auto-detected if nil)
 
+    default_remote = "origin"
+
     git_provider_map = nil, -- Map of urls to their git providers
+
+    switch_branch_or_commit_upon_ingestion = "always", -- "always" | "ask_first" | "never"
 }
 ```
 
